@@ -7,6 +7,7 @@ on:
     paths:
       - index.html
       - style.css
+      - images/**
       - .github/workflows/deploy-pages.yml
   workflow_dispatch:
 
@@ -33,6 +34,7 @@ jobs:
         run: |
           mkdir _site
           cp index.html style.css _site/
+          cp -r images _site/
 
       - name: Configure Pages
         uses: actions/configure-pages@v6
